@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 // Import your icons/images
 import webdesign from "../../public/assets/web-design.gif";
@@ -298,9 +299,12 @@ function ServicesPage() {
             {/* Call to Action */}
             <div className="text-center mt-16">
               <div className="inline-block bg-gradient-to-r from-orange-400 to-red-500 rounded-full p-1">
-                <button className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300">
+                <Link
+                  href="/#contact"
+                  className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300 inline-block"
+                >
                   Let's Work Together
-                </button>
+                </Link>
               </div>
             </div>
           </div>

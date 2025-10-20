@@ -102,7 +102,7 @@ const [activeProject, setActiveProject] = useState<number | null>(null);
   ];
 
   const stats = [
-    { number: 25, label: "Awards", icon: FaTrophy },
+    { number: 5, label: "Awards", icon: FaTrophy },
     { number: 12, label: "Complete Projects", icon: FaProjectDiagram },
     { number: 30, label: "Experience Month", icon: FaClock },
     { number: 500, label: "Cups of coffee", icon: FaCoffee },
@@ -665,9 +665,14 @@ const [activeProject, setActiveProject] = useState<number | null>(null);
             {/* Call to Action */}
             <div className="text-center mt-16">
               <div className="inline-block bg-gradient-to-r from-orange-400 to-red-500 rounded-full p-1">
-                <button className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300">
+                <a
+                  href="https://github.com/HarshPrajapati25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300 inline-block"
+                >
                   View All Projects
-                </button>
+                </a>
               </div>
             </div>
           </div>

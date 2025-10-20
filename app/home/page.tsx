@@ -160,6 +160,11 @@ function HomePage() {
           transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
           position: relative;
           overflow: hidden;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          cursor: pointer;
         }
 
         .cta-button::before {
@@ -185,6 +190,11 @@ function HomePage() {
         .cta-button:hover {
           transform: translateY(-3px);
           box-shadow: 0 15px 35px rgba(255, 165, 0, 0.4);
+        }
+
+        .cta-button:focus-visible {
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
         }
 
         .secondary-button {
@@ -332,9 +342,9 @@ function HomePage() {
 
                 {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
-                  <button className="cta-button text-lg px-8 py-4">
+                  <Link href="/#contact" className="inline-flex items-center gap-2 rounded-full border border-white/60 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black">
                     Hire Me
-                  </button>
+                  </Link>
                   <Link
                     href="/#projects"
                     className="inline-flex items-center gap-2 rounded-full border border-white/60 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"
