@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaStar } from "react-icons/fa";
+import { FaStar, FaRegStar } from "react-icons/fa";
 
 // Define types
 type Skill = {
@@ -194,14 +194,14 @@ function AnimatedProgressBar({ skill, delay }: Props) {
           <div className="skill-level">
             <span className="percentage">{Math.round(currentLevel)}%</span>
             <div className="stars">
-              {[...Array(5)].map((_, i) => (
-                <FaStar
-                  key={i}
-                  className={`star ${
-                    i < Math.floor(skill.level / 20) ? "filled" : ""
-                  }`}
-                />
-              ))}
+              {[...Array(5)].map((_, i) => {
+                const filled = i < Math.floor(skill.level / 20);
+                return filled ? (
+                  <FaStar key={i} className="star filled" color="#ffa500" size={14} />
+                ) : (
+                  <FaRegStar key={i} className="star" color="rgba(255,165,0,0.35)" size={14} />
+                );
+              })}
             </div>
           </div>
         </div>

@@ -9,7 +9,7 @@ function ProjectsPage() {
   const [typedText, setTypedText] = useState("");
 const [activeProject, setActiveProject] = useState<number | null>(null);
   const [filter, setFilter] = useState("all");
-  const fullText = "Our Projects";
+  const fullText = "Projects";
 
   useEffect(() => {
     const handleMouseMove = (e:any) => {

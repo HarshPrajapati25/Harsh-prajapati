@@ -14,13 +14,16 @@ export async function POST(req: Request) {
 
     // SMTP Transport (Brevo / Sendinblue Example)
     const transporter = nodemailer.createTransport({
-      host: "smtp-relay.brevo.com", // SMTP host
+      host: "smtp.gmail.com", // SMTP host
       port: 587, // TLS
       secure: false,
       auth: {
         user: process.env.SMTP_USER, // your Brevo email
         pass: process.env.SMTP_PASS, // your Brevo SMTP key
       },
+      tls:{
+        rejectUnauthorized: false, // 👈 ignore self-signed certs
+      }
     });
 
     await transporter.sendMail({

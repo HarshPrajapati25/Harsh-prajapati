@@ -24,3 +24,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 } */
+
+/* Smooth in-page scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset for fixed header when jumping to #hash targets */
+section[id] {
+  scroll-margin-top: 96px; /* adjust if navbar height changes */
+}

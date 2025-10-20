@@ -1,13 +1,23 @@
 "use client";
 
-import { Button } from "antd";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MenuOutlined, CloseOutlined } from "@ant-design/icons";
 import { useState } from "react";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
-  const links = ["Home", "About", "Resume", "Services", "Skills", "Projects", "Contact"];
+  const links = [
+    { name: "Home", href: "/#home" },
+    { name: "About", href: "/#about" },
+    // { name: "Resume", href: "/#home" },
+    { name: "Services", href: "/#services" },
+    { name: "Skills", href: "/#skills" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Contact", href: "/#contact" },
+  ];
 
   return (
     <>
@@ -102,16 +112,20 @@ function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex gap-8">
-            {links.map((link, index) => (
-              <button
-                key={link}
-                className={`nav-link text-lg font-medium text-white hover:text-orange-400 transition-colors ${
-                  index === 0 ? 'active text-orange-400' : ''
-                }`}
-              >
-                {link}
-              </button>
-            ))}
+            {links.map((link) => {
+              const isActive = pathname === "/"; // keep highlight when on homepage
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`nav-link text-lg font-medium text-white hover:text-orange-400 transition-colors ${
+                    isActive && link.name === 'Home' ? 'active text-orange-400' : ''
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Mobile Hamburger */}
@@ -130,15 +144,16 @@ function Navbar() {
         >
           <div className="bg-black/60 backdrop-blur-md p-6 m-4 rounded-2xl border border-white/10">
             <div className="flex flex-col gap-4">
-              {links.map((link, index) => (
-                <button
-                  key={link}
-                  className={`text-left text-lg font-medium hover:text-orange-400 transition-colors py-2 ${
-                    index === 0 ? 'text-orange-400' : 'text-white'
-                  }`}
+              {links.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`text-left text-lg font-medium hover:text-orange-400 transition-colors py-2 text-white`}
+                  onClick={() => setOpen(false)}
+                  scroll={false}
                 >
-                  {link}
-                </button>
+                  {link.name}
+                </Link>
               ))}
             </div>
           </div>

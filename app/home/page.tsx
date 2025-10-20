@@ -2,6 +2,8 @@
 
 import Navbar from "@/frontend/components/navbar";
 import SideNavbar from "@/frontend/components/sideNavbar";
+import Link from "next/link";
+import { ArrowRight, Download } from "lucide-react";
 import { FaLinkedin, FaGithub, FaInstagram, FaTwitter } from "react-icons/fa";
 
 function HomePage() {
@@ -333,9 +335,13 @@ function HomePage() {
                   <button className="cta-button text-lg px-8 py-4">
                     Hire Me
                   </button>
-                  <button className="secondary-button text-lg px-8 py-4">
+                  <Link
+                    href="/#projects"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/60 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"
+                  >
                     My Works
-                  </button>
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
                 </div>
               </div>
 
@@ -343,7 +349,7 @@ function HomePage() {
               <div className="flex justify-center ">
                 <div className="profile-card">
                   <img
-                    src={"/images/HP.png"}
+                    src={"/images/professional.png"}
                     alt="Harsh Prajapati"
                     className="w-full h-full object-cover rounded-2xl"
                   />

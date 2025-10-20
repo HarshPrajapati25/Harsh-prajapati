@@ -8,12 +8,24 @@ import ContactPage from "./contact/page";
 export default function Home() {
   return (
     <>
-      <HomePage />
-      <AboutPage />
-      <ServicePage />
-      <SkillsPage />
-      <ProjectsPage />
-      <ContactPage />
+      <section id="home">
+        <HomePage />
+      </section>
+      <section id="about">
+        <AboutPage />
+      </section>
+      <section id="services">
+        <ServicePage />
+      </section>
+      <section id="skills">
+        <SkillsPage />
+      </section>
+      <section id="projects">
+        <ProjectsPage />
+      </section>
+      <section id="contact">
+        <ContactPage />
+      </section>
     </>
   );
 }

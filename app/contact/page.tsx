@@ -1,9 +1,9 @@
-"use client"
+"use client";
 import React, { useState, useEffect } from "react";
-import { 
-  FaMapMarkerAlt, 
-  FaPhone, 
-  FaEnvelope, 
+import {
+  FaMapMarkerAlt,
+  FaPhone,
+  FaEnvelope,
   FaGlobe,
   FaPaperPlane,
   FaCheckCircle,
@@ -17,7 +17,7 @@ function ContactPage() {
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -25,10 +25,10 @@ function ContactPage() {
   const fullText = "Contact Me";
 
   useEffect(() => {
-    const handleMouseMove = (e:any) => {
+    const handleMouseMove = (e: any) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
-    
+
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
@@ -51,53 +51,69 @@ function ContactPage() {
       detail: "D-102, Shajand Sky,\nGandhinagar, Gujarat, India",
       icon: FaMapMarkerAlt,
       color: "from-blue-500 to-purple-600",
-      hoverColor: "rgba(59, 130, 246, 0.2)"
+      hoverColor: "rgba(59, 130, 246, 0.2)",
     },
     {
       title: "Phone",
       detail: "+91 9157783225",
       icon: FaPhone,
       color: "from-green-500 to-teal-600",
-      hoverColor: "rgba(34, 197, 94, 0.2)"
+      hoverColor: "rgba(34, 197, 94, 0.2)",
     },
     {
       title: "Email",
       detail: "harshp2583@gmail.com",
       icon: FaEnvelope,
       color: "from-orange-500 to-red-600",
-      hoverColor: "rgba(249, 115, 22, 0.2)"
+      hoverColor: "rgba(249, 115, 22, 0.2)",
     },
     {
       title: "Website",
       detail: "yoursite.com",
       icon: FaGlobe,
       color: "from-purple-500 to-pink-600",
-      hoverColor: "rgba(168, 85, 247, 0.2)"
+      hoverColor: "rgba(168, 85, 247, 0.2)",
     },
   ];
 
-  const handleInputChange = (e:any) => {
+  const handleInputChange = (e: any) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
-  const handleSubmit = async (e:any) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 3000);
+
+    try {
+      const res = await fetch("/api/send-message", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setIsSubmitted(true);
+        setFormData({ name: "", email: "", subject: "", message: "" });
+
+        setTimeout(() => {
+          setIsSubmitted(false);
+        }, 3000);
+      } else {
+        alert(data.error || "Failed to send message");
+      }
+    } catch (error) {
+      console.error("Submit Error:", error);
+      alert("Something went wrong. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -152,8 +168,14 @@ function ContactPage() {
         }
 
         @keyframes blink {
-          0%, 50% { border-color: transparent; }
-          51%, 100% { border-color: #ffa500; }
+          0%,
+          50% {
+            border-color: transparent;
+          }
+          51%,
+          100% {
+            border-color: #ffa500;
+          }
         }
 
         .glow-text {
@@ -196,7 +218,7 @@ function ContactPage() {
         }
 
         .contact-card::before {
-          content: '';
+          content: "";
           position: absolute;
           top: 0;
           left: 0;
@@ -215,8 +237,7 @@ function ContactPage() {
         .contact-card:hover {
           transform: translateY(-15px);
           border-color: rgba(255, 165, 0, 0.5);
-          box-shadow: 
-            0 30px 60px rgba(0, 0, 0, 0.4),
+          box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
             0 0 50px rgba(255, 165, 0, 0.1);
         }
 
@@ -244,7 +265,7 @@ function ContactPage() {
         }
 
         .contact-icon::before {
-          content: '';
+          content: "";
           position: absolute;
           top: -50%;
           left: -50%;
@@ -297,13 +318,17 @@ function ContactPage() {
         }
 
         .profile-card {
-          background: linear-gradient(135deg, #ffa500 0%, #ff6347 50%, #8a2be2 100%);
+          background: linear-gradient(
+            135deg,
+            #ffa500 0%,
+            #ff6347 50%,
+            #8a2be2 100%
+          );
           border-radius: 30px;
           padding: 8px;
           position: relative;
           overflow: hidden;
-          box-shadow: 
-            0 25px 50px rgba(255, 165, 0, 0.3),
+          box-shadow: 0 25px 50px rgba(255, 165, 0, 0.3),
             0 0 100px rgba(138, 43, 226, 0.2);
           transition: all 0.6s ease;
         }
@@ -346,7 +371,7 @@ function ContactPage() {
         }
 
         .contact-form::before {
-          content: '';
+          content: "";
           position: absolute;
           top: 0;
           left: 0;
@@ -505,7 +530,8 @@ function ContactPage() {
         }
 
         @keyframes float {
-          0%, 100% {
+          0%,
+          100% {
             transform: translateY(0px) rotate(0deg);
           }
           33% {
@@ -526,8 +552,12 @@ function ContactPage() {
         }
 
         @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
         }
 
         @media (max-width: 1024px) {
@@ -535,7 +565,7 @@ function ContactPage() {
             grid-template-columns: 1fr;
             gap: 40px;
           }
-          
+
           .contact-grid {
             grid-template-columns: repeat(2, 1fr);
           }
@@ -545,7 +575,7 @@ function ContactPage() {
           .contact-grid {
             grid-template-columns: 1fr;
           }
-          
+
           .profile-card {
             max-width: 300px;
             margin: 0 auto;
@@ -555,7 +585,7 @@ function ContactPage() {
 
       <div className="contact-bg">
         {/* Custom cursor */}
-        <div 
+        <div
           className="floating-cursor"
           style={{
             left: mousePosition.x - 10,
@@ -572,18 +602,18 @@ function ContactPage() {
 
         <div className="relative z-10 pt-24 px-6 lg:px-16 py-16">
           <div className="max-w-7xl mx-auto">
-            
             {/* Header Section */}
             <div className="text-center mb-16">
               <h1 className="glow-text text-5xl lg:text-7xl font-black mb-6 typing-animation">
                 {typedText}
               </h1>
               <div className="w-20 h-1 bg-gradient-to-r from-orange-400 to-red-500 rounded mx-auto mb-8"></div>
-              
+
               <div className="intro-text">
                 <p className="text-gray-300 text-lg leading-relaxed">
-                  Far far away, behind the word mountains, far from the countries Vokalia 
-                  and Consonantia. Let's connect and bring your ideas to life!
+                  Far far away, behind the word mountains, far from the
+                  countries Vokalia and Consonantia. Let's connect and bring
+                  your ideas to life!
                 </p>
               </div>
             </div>
@@ -621,10 +651,12 @@ function ContactPage() {
                 {isSubmitted && (
                   <div className="success-message">
                     <FaCheckCircle />
-                    <span>Message sent successfully! I'll get back to you soon.</span>
+                    <span>
+                      Message sent successfully! I'll get back to you soon.
+                    </span>
                   </div>
                 )}
-                
+
                 <div>
                   <div className="form-group">
                     <input

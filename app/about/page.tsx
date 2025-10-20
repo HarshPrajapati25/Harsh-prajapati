@@ -1,5 +1,6 @@
 "use client"
 
+import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 
 
@@ -390,7 +391,7 @@ function AboutPage() {
                 <div className="profile-card w-80 h-96 lg:w-96 lg:h-[480px]">
                   <div className="profile-image w-full h-full">
                     <img
-                      src="/images/HP.png"
+                      src="/images/HH.png"
                       alt="Harsh Prajapati"
                       className="w-full h-full object-cover"
                     />
@@ -439,10 +440,17 @@ function AboutPage() {
                     <div className="projects-counter">12+</div>
                     <p className="text-gray-300 text-lg font-medium">Projects Completed</p>
                   </div>
-                  
-                  <button className="download-button flex items-center gap-3">
+                  <a
+                    href="/images/HARSH%20PRAJAPATI.pdf"
+                    download
+                    className="inline-flex items-center gap-2 rounded-full border border-white/60 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"
+                  >
                     Download CV
-                  </button>
+                    <Download className="h-5 w-5" />
+                  </a>
+                  {/* <button className="download-button flex items-center gap-3">
+                    Download CV
+                  </button> */}
                 </div>
               </div>
             </div>
