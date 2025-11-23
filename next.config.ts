@@ -1,21 +1,21 @@
 import type { NextConfig } from "next";
-
 const nextConfig: NextConfig = {
   output: 'standalone',
   reactStrictMode: true,
   images: {
-    unoptimized: true, // Disable image optimization to prevent Vercel deployment issues
+    unoptimized: true,
   },
-  // Enable webpack optimizations
   webpack: (config, { isServer }) => {
-    // Add any webpack configurations here if needed
+    // Add CSS handling
+    config.module.rules.push({
+      test: /\.css$/,
+      use: ['style-loader', 'css-loader', 'postcss-loader'],
+    });
     return config;
   },
-  // Disable TypeScript type checking during build
   typescript: {
     ignoreBuildErrors: true,
   },
-  // Disable ESLint during build
   eslint: {
     ignoreDuringBuilds: true,
   },

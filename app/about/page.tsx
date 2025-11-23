@@ -3,8 +3,7 @@
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 
-
-function AboutPage() {
+const AboutPage = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [typedText, setTypedText] = useState("");
   const fullText = "About Me";

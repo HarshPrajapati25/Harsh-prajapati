@@ -10,7 +10,7 @@ import {
   FaUser,
 } from "react-icons/fa";
 
-function ContactPage() {
+const ContactPage = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [typedText, setTypedText] = useState("");
   const [formData, setFormData] = useState({

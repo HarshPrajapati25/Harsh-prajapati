@@ -7,7 +7,7 @@ import Link from "next/link";
 // Import your icons/images
 import webdesign from "../../public/assets/web-design.gif";
 
-function ServicesPage() {
+const ServicesPage = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activeCard, setActiveCard] = useState<number | null>(null);
   const [typedText, setTypedText] = useState("");
