@@ -5,6 +5,7 @@ import Image from "next/image";
 
 // Import your icons/images
 import webdesign from "../../public/assets/web-design.gif";
+import Link from "next/link";
 
 function ServicesPage() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -248,9 +249,8 @@ function ServicesPage() {
               {services.map((service) => (
                 <div
                   key={service.id}
-                  className={`service-card ${
-                    activeCard === service.id ? "active" : ""
-                  }`}
+                  className={`service-card ${activeCard === service.id ? "active" : ""
+                    }`}
                   onMouseEnter={() => setActiveCard(service.id)}
                   onMouseLeave={() => setActiveCard(null)}
                 >
@@ -298,9 +298,12 @@ function ServicesPage() {
             {/* Call to Action */}
             <div className="text-center mt-16">
               <div className="inline-block bg-gradient-to-r from-orange-400 to-red-500 rounded-full p-1">
-                <button className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300">
+                <Link
+                  href="/#contact"
+                  className="bg-black text-white font-bold text-lg px-16 py-4 rounded-full transition-all duration-300 inline-flex items-center justify-center"
+                >
                   Let's Work Together
-                </button>
+                </Link>
               </div>
             </div>
           </div>

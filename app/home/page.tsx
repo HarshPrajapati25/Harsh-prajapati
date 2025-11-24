@@ -331,15 +331,20 @@ function HomePage() {
                 </p>
 
                 {/* Action Buttons */}
+                {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
-                  <button className="cta-button text-lg px-8 py-4">
+                  <Link
+                    href="/#contact"
+                    className="text-white font-bold bg-black rounded-xl text-lg px-8 py-4 flex items-center justify-center"
+                  >
                     Hire Me
-                  </button>
+                  </Link>
+
                   <Link
                     href="/#projects"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/60 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white hover:text-black"
+                    className="text-white font-bold bg-black rounded-xl text-lg px-8 py-4 flex items-center gap-2 justify-center"
                   >
-                    My Works
+                    <span>My Works</span>
                     <ArrowRight className="h-5 w-5" />
                   </Link>
                 </div>

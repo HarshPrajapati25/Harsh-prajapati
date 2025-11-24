@@ -665,9 +665,13 @@ const [activeProject, setActiveProject] = useState<number | null>(null);
             {/* Call to Action */}
             <div className="text-center mt-16">
               <div className="inline-block bg-gradient-to-r from-orange-400 to-red-500 rounded-full p-1">
-                <button className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300">
-                  View All Projects
-                </button>
+                <a
+                  href="https://github.com/HarshPrajapati25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-black text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-transparent transition-all duration-300 inline-block"
+                >                  View All Projects
+                </a>
               </div>
             </div>
           </div>
