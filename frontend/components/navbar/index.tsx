@@ -19,6 +19,30 @@ function Navbar() {
     { name: "Contact", href: "/#contact" },
   ];
 
+  const handleNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const hash = href.split("#")[1];
+
+    if (!hash) {
+      return;
+    }
+
+    if (pathname !== "/") {
+      return;
+    }
+
+    event.preventDefault();
+    setOpen(false);
+
+    const target = document.getElementById(hash);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", href);
+    }
+  };
+
   return (
     <>
       <style jsx>{`
@@ -115,15 +139,16 @@ function Navbar() {
             {links.map((link) => {
               const isActive = pathname === "/"; // keep highlight when on homepage
               return (
-                <Link
+                <a
                   key={link.name}
                   href={link.href}
+                  onClick={(event) => handleNavClick(event, link.href)}
                   className={`nav-link text-lg font-medium text-white hover:text-orange-400 transition-colors ${
                     isActive && link.name === 'Home' ? 'active text-orange-400' : ''
                   }`}
                 >
                   {link.name}
-                </Link>
+                </a>
               );
             })}
           </div>
@@ -145,15 +170,14 @@ function Navbar() {
           <div className="bg-black/60 backdrop-blur-md p-6 m-4 rounded-2xl border border-white/10">
             <div className="flex flex-col gap-4">
               {links.map((link) => (
-                <Link
+                <a
                   key={link.name}
                   href={link.href}
                   className={`text-left text-lg font-medium hover:text-orange-400 transition-colors py-2 text-white`}
-                  onClick={() => setOpen(false)}
-                  scroll={false}
+                  onClick={(event) => handleNavClick(event, link.href)}
                 >
                   {link.name}
-                </Link>
+                </a>
               ))}
             </div>
           </div>

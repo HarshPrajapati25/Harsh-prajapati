@@ -63,12 +63,11 @@ function AnimatedProgressBar({ skill, delay }: Props) {
     <>
       <style jsx>{`
         .skill-item {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           padding: 30px;
-          transition: all 0.3s ease;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
           position: relative;
           overflow: hidden;
         }
@@ -126,13 +125,6 @@ function AnimatedProgressBar({ skill, delay }: Props) {
           text-align: right;
         }
 
-        .percentage {
-          font-size: 1.5rem;
-          font-weight: 700;
-          color: #ffa500;
-          display: block;
-          margin-bottom: 5px;
-        }
 
         .stars {
           display: flex;
@@ -171,11 +163,20 @@ function AnimatedProgressBar({ skill, delay }: Props) {
           top: 0;
           left: 0;
           height: 100%;
-          background: linear-gradient(90deg, #ffa500, #ff6347);
+          background: linear-gradient(90deg, rgba(255, 165, 0, 0.5), rgba(255, 99, 71, 0.5));
           border-radius: 6px;
-          filter: blur(8px);
           opacity: 0.6;
           transition: width 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .percentage {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #ffa500;
+          display: inline-block;
+          min-width: 3.5ch;
+          text-align: right;
+          margin-bottom: 5px;
         }
 
         .skill-description {

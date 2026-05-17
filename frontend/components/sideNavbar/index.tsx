@@ -22,7 +22,7 @@ function SideNavbar() {
     },
     {
       src: instagramGif,
-      href: "https://www.instagram.com",
+      href: "https://www.instagram.com/harsh_prajapati_",
       hoverBg: "rgba(225, 48, 108, 0.3)",
       borderColor: "#e1306c",
       label: "Instagram",
@@ -48,14 +48,11 @@ function SideNavbar() {
         }
 
         .social-container {
-          background: rgba(0, 0, 0, 0.8);
-          backdrop-filter: blur(15px);
+          background: rgba(0, 0, 0, 0.9);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 0 25px 25px 0;
           padding: 20px 15px;
-          box-shadow: 
-            0 10px 30px rgba(0, 0, 0, 0.3),
-            0 0 20px rgba(255, 255, 255, 0.05);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .social-link {
@@ -67,8 +64,7 @@ function SideNavbar() {
           margin: 15px 0;
           border-radius: 50%;
           background: rgba(255, 255, 255, 0.1);
-          backdrop-filter: blur(10px);
-          transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
           border: 1px solid rgba(255, 255, 255, 0.2);
           position: relative;
           overflow: hidden;

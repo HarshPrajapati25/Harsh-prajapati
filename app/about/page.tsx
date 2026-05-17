@@ -2,32 +2,29 @@
 
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
+import { FaChessKnight, FaMusic } from "react-icons/fa";
+import { GiCricketBat } from "react-icons/gi";
 
 
 function AboutPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [typedText, setTypedText] = useState("");
   const fullText = "About Me";
 
   useEffect(() => {
-    const handleMouseMove = (e:any) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
     let i = 0;
+    let timeoutId: NodeJS.Timeout;
     const typeWriter = () => {
       if (i < fullText.length) {
         setTypedText(fullText.slice(0, i + 1));
         i++;
-        setTimeout(typeWriter, 150);
+        timeoutId = setTimeout(typeWriter, 150);
       }
     };
-    typeWriter();
+    const delayTimeout = setTimeout(typeWriter, 300);
+    return () => {
+      clearTimeout(timeoutId);
+      clearTimeout(delayTimeout);
+    };
   }, []);
 
   return (
@@ -62,18 +59,6 @@ function AboutPage() {
               rgba(138, 43, 226, 0.1) 0%,
               transparent 50%
             );
-        }
-
-        .floating-cursor {
-          position: fixed;
-          width: 20px;
-          height: 20px;
-          background: radial-gradient(circle, #ffa500, #ff6347);
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 9999;
-          opacity: 0.8;
-          transition: all 0.1s ease;
         }
 
         .profile-container {
@@ -129,8 +114,7 @@ function AboutPage() {
         }
 
         .content-card {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 25px;
           padding: 40px;
@@ -178,8 +162,7 @@ function AboutPage() {
           border-radius: 15px;
           padding: 15px 20px;
           margin: 10px 0;
-          transition: all 0.3s ease;
-          backdrop-filter: blur(10px);
+          transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
         }
 
         .info-item:hover {
@@ -194,8 +177,7 @@ function AboutPage() {
           border-radius: 20px;
           padding: 25px;
           text-align: center;
-          transition: all 0.4s ease;
-          backdrop-filter: blur(10px);
+          transition: transform 0.4s ease, box-shadow 0.4s ease;
           position: relative;
           overflow: hidden;
         }
@@ -292,6 +274,46 @@ function AboutPage() {
           text-shadow: 0 0 30px rgba(255, 165, 0, 0.5);
         }
 
+        .interests-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+          margin-bottom: 28px;
+        }
+
+        .interest-chip {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 18px;
+          padding: 16px 14px;
+          text-align: center;
+          color: white;
+          transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .interest-chip:hover {
+          transform: translateY(-5px);
+          border-color: rgba(255, 165, 0, 0.35);
+        }
+
+        .interest-chip-icon {
+          color: #ffa500;
+          font-size: 1.35rem;
+          margin-bottom: 10px;
+        }
+
+        .interest-chip-label {
+          font-size: 0.95rem;
+          font-weight: 700;
+        }
+
+        .interest-chip-copy {
+          color: #c7c7c7;
+          font-size: 0.82rem;
+          line-height: 1.5;
+          margin-top: 6px;
+        }
+
         .floating-elements {
           position: absolute;
           width: 100%;
@@ -361,19 +383,14 @@ function AboutPage() {
           .projects-counter {
             font-size: 3rem;
           }
+
+          .interests-grid {
+            grid-template-columns: 1fr;
+          }
         }
       `}</style>
 
       <div className="about-bg">
-
-        {/* Custom cursor */}
-        <div 
-          className="floating-cursor"
-          style={{
-            left: mousePosition.x - 10,
-            top: mousePosition.y - 10,
-          }}
-        />
 
         {/* Floating background elements */}
         <div className="floating-elements">
@@ -393,6 +410,10 @@ function AboutPage() {
                     <img
                       src="/images/HH.png"
                       alt="Harsh Prajapati"
+                      width="384"
+                      height="480"
+                      loading="eager"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -411,8 +432,38 @@ function AboutPage() {
 
                 {/* Description */}
                 <p className="text-gray-300 text-lg leading-relaxed mb-8 max-w-2xl">
-                  I'm a passionate <span className="text-orange-400 font-semibold">Web Developer</span> with a strong focus on building modern, scalable, and user-friendly applications. My journey in tech started with curiosity and has grown into a career where I constantly challenge myself to learn and create. I enjoy transforming ideas into reality through clean and efficient code.
+                  I&apos;m a <span className="text-orange-400 font-semibold">Backend Engineer</span> currently working at WebMob Technologies, where I build production systems across FinTech, AI, and Healthcare. My work centers on Node.js, Python, PostgreSQL, Redis, RabbitMQ, and AWS, with a strong focus on performance, reliability, and real-time product experiences.
                 </p>
+
+                <div className="interests-grid">
+                  <div className="interest-chip">
+                    <div className="interest-chip-icon">
+                      <FaChessKnight />
+                    </div>
+                    <div className="interest-chip-label">Chess</div>
+                    <div className="interest-chip-copy">
+                      Strategy and long-term thinking shape how I solve problems.
+                    </div>
+                  </div>
+                  <div className="interest-chip">
+                    <div className="interest-chip-icon">
+                      <GiCricketBat />
+                    </div>
+                    <div className="interest-chip-label">Cricket</div>
+                    <div className="interest-chip-copy">
+                      Team spirit and staying composed matter to me on and off the field.
+                    </div>
+                  </div>
+                  <div className="interest-chip">
+                    <div className="interest-chip-icon">
+                      <FaMusic />
+                    </div>
+                    <div className="interest-chip-label">Music</div>
+                    <div className="interest-chip-copy">
+                      Music keeps me energized, focused, and creatively balanced.
+                    </div>
+                  </div>
+                </div>
 
                 {/* Personal Information */}
                 <div className="grid md:grid-cols-2 gap-4 mb-8">
@@ -421,24 +472,28 @@ function AboutPage() {
                     <span className="text-white ml-2">Harsh Prajapati</span>
                   </div>
                   <div className="info-item">
-                    <span className="text-orange-400 font-semibold">Date of birth:</span>
-                    <span className="text-white ml-2">August 25, 2003</span>
+                    <span className="text-orange-400 font-semibold">Role:</span>
+                    <span className="text-white ml-2">Software Developer</span>
                   </div>
                   <div className="info-item">
                     <span className="text-orange-400 font-semibold">Address:</span>
-                    <span className="text-white ml-2">Gandhinagar, Gujarat</span>
+                    <span className="text-white ml-2">Ahmedabad, India</span>
                   </div>
                   <div className="info-item">
                     <span className="text-orange-400 font-semibold">Email:</span>
                     <span className="text-white ml-2">harshp2583@gmail.com</span>
+                  </div>
+                  <div className="info-item">
+                    <span className="text-orange-400 font-semibold">Phone:</span>
+                    <span className="text-white ml-2">+91 9157783225</span>
                   </div>
                 </div>
 
                 {/* Projects Counter and Download Button */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
                   <div className="text-center sm:text-left">
-                    <div className="projects-counter">12+</div>
-                    <p className="text-gray-300 text-lg font-medium">Projects Completed</p>
+                    <div className="projects-counter">3+</div>
+                    <p className="text-gray-300 text-lg font-medium">Featured Resume Projects</p>
                   </div>
                   <a
                     href="/images/HARSH%20PRAJAPATI.pdf"

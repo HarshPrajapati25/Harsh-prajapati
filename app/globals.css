@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
 /* :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -28,6 +33,12 @@ body {
 /* Smooth in-page scrolling */
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 /* Offset for fixed header when jumping to #hash targets */

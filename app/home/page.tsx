@@ -3,8 +3,16 @@
 import Navbar from "@/frontend/components/navbar";
 import SideNavbar from "@/frontend/components/sideNavbar";
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
-import { FaLinkedin, FaGithub, FaInstagram, FaTwitter } from "react-icons/fa";
+import { ArrowRight } from "lucide-react";
+import {
+  FaChessKnight,
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaMusic,
+  FaTwitter,
+} from "react-icons/fa";
+import { GiCricketBat } from "react-icons/gi";
 
 function HomePage() {
   return (
@@ -148,6 +156,10 @@ function HomePage() {
           max-width: 600px;
         }
 
+        .hero-shell {
+          max-width: 1320px;
+        }
+
         .cta-button {
           background: linear-gradient(135deg, #ffa500, #ff6347);
           color: #000;
@@ -228,18 +240,21 @@ function HomePage() {
         }
 
         .profile-card {
-          background: linear-gradient(135deg, #8a2be2 0%, #ff1493 100%);
+          background: linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
           border-radius: 30px;
-          padding: 40px;
-          width: 350px;
-          height: 450px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          padding: 34px;
+          width: min(100%, 540px);
+          min-height: 420px;
           position: relative;
           overflow: hidden;
-          box-shadow: 0 25px 50px rgba(138, 43, 226, 0.3),
-            0 0 50px rgba(255, 20, 147, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35),
+            0 0 50px rgba(255, 165, 0, 0.1);
+        }
+
+        .profile-card > * {
+          position: relative;
+          z-index: 1;
         }
 
         .profile-card::before {
@@ -268,6 +283,71 @@ function HomePage() {
           }
         }
 
+        .interest-card {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          border-radius: 20px;
+          padding: 18px 20px;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          transition: transform 0.3s ease, border-color 0.3s ease,
+            background 0.3s ease;
+          min-height: 96px;
+        }
+
+        .interest-card:hover {
+          transform: translateY(-6px);
+          border-color: rgba(255, 165, 0, 0.35);
+          background: rgba(255, 165, 0, 0.08);
+        }
+
+        .interest-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+          color: #fff;
+          background: linear-gradient(135deg, #f59e0b, #ea580c);
+          box-shadow: 0 12px 24px rgba(245, 158, 11, 0.25);
+        }
+
+        .interest-title {
+          color: #fff;
+          font-size: 1.05rem;
+          font-weight: 700;
+        }
+
+        .interest-copy {
+          color: #b0b0b0;
+          font-size: 0.95rem;
+          line-height: 1.55;
+          margin-top: 4px;
+        }
+
+        .interest-list {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          margin-top: 24px;
+        }
+
+        .interest-content {
+          flex: 1;
+        }
+
+        .hero-note {
+          margin-top: 22px;
+          padding-top: 18px;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          color: #d1d5db;
+          font-size: 0.95rem;
+          line-height: 1.7;
+        }
+
         .mobile-social {
           position: fixed;
           bottom: 30px;
@@ -282,8 +362,21 @@ function HomePage() {
         }
 
         @media (max-width: 1024px) {
-          .profile-section {
-            display: none;
+          .profile-card {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .profile-card {
+            padding: 24px;
+          }
+
+          .interest-card {
+            min-height: auto;
+            align-items: flex-start;
           }
         }
       `}</style>
@@ -304,8 +397,8 @@ function HomePage() {
 
         {/* Main Content */}
         <div className="hero-content flex items-center min-h-screen pt-24 px-6 lg:px-16">
-          <div className="max-w-7xl mx-auto w-full">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="hero-shell mx-auto w-full">
+            <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-12 xl:gap-16 items-center">
               {/* Left Content */}
               <div className="text-center lg:text-left space-y-8">
                 {/* Hello Badge */}
@@ -321,13 +414,15 @@ function HomePage() {
                 </h1>
 
                 {/* Subtitle */}
-                <p className="subtitle text-2xl md:text-3xl">A Web Designer</p>
+                <p className="subtitle text-2xl md:text-3xl">
+                  Backend Engineer & Software Developer
+                </p>
 
                 {/* Description */}
                 <p className="description text-lg md:text-xl mx-auto lg:mx-0">
-                  A Result-Oriented Web Developer building and managing Websites
-                  and Web Applications that lead to the success of the overall
-                  product!
+                  Backend Engineer with 2.5+ years shipping production-scale
+                  systems across FinTech, AI, and Healthcare, focused on fast
+                  APIs, real-time workflows, and reliable cloud infrastructure.
                 </p>
 
                 {/* Action Buttons */}
@@ -350,14 +445,65 @@ function HomePage() {
                 </div>
               </div>
 
-              {/* Right Profile Section */}
-              <div className="flex justify-center ">
+              {/* Right Identity Section */}
+              <div className="flex justify-center profile-section">
                 <div className="profile-card">
-                  <img
-                    src={"/images/professional.png"}
-                    alt="Harsh Prajapati"
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
+                  <div className="mb-6">
+                    <p className="text-sm uppercase tracking-[0.3em] text-orange-300/80">
+                      Beyond Code
+                    </p>
+                    <h2 className="mt-3 text-2xl lg:text-[2.2rem] leading-tight font-black text-white">
+                      Strategy, rhythm, and calm under pressure.
+                    </h2>
+                    <p className="mt-4 text-[1.02rem] leading-8 text-gray-300">
+                      The same mindset I bring to hobbies shows up in my work:
+                      strategic thinking, team play, focus, and consistency.
+                    </p>
+                  </div>
+
+                  <div className="interest-list">
+                    <div className="interest-card">
+                      <div className="interest-icon">
+                        <FaChessKnight />
+                      </div>
+                      <div className="interest-content">
+                        <div className="interest-title">Chess</div>
+                        <div className="interest-copy">
+                          Strategy, patience, and thinking a few moves ahead.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="interest-card">
+                      <div className="interest-icon">
+                        <GiCricketBat />
+                      </div>
+                      <div className="interest-content">
+                        <div className="interest-title">Cricket</div>
+                        <div className="interest-copy">
+                          Discipline, teamwork, and staying composed under pressure.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="interest-card">
+                      <div className="interest-icon">
+                        <FaMusic />
+                      </div>
+                      <div className="interest-content">
+                        <div className="interest-title">Music</div>
+                        <div className="interest-copy">
+                          Recharge, rhythm, and deep-focus energy for work.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="hero-note">
+                    Off the screen, I value focus, rhythm, and team spirit. On
+                    the screen, that turns into dependable systems and calm
+                    execution.
+                  </p>
                 </div>
               </div>
             </div>
@@ -382,7 +528,7 @@ function HomePage() {
               <FaGithub className="text-white hover:text-gray-400 text-2xl transition-colors" />
             </a>
             <a
-              href="https://www.instagram.com"
+              href="https://www.instagram.com/harsh_prajapati_"
               target="_blank"
               rel="noopener noreferrer"
             >

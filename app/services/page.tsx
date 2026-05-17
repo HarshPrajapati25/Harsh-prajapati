@@ -2,82 +2,73 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-
-// Import your icons/images
 import webdesign from "../../public/assets/web-design.gif";
 import Link from "next/link";
 
 function ServicesPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [activeCard, setActiveCard] = useState<number | null>(null);
   const [typedText, setTypedText] = useState("");
+
   const fullText = "Services";
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
     let i = 0;
+    let timeoutId: NodeJS.Timeout;
     const typeWriter = () => {
       if (i < fullText.length) {
         setTypedText(fullText.slice(0, i + 1));
         i++;
-        setTimeout(typeWriter, 150);
+        timeoutId = setTimeout(typeWriter, 150);
       }
     };
-    typeWriter();
+    const delayTimeout = setTimeout(typeWriter, 300);
+    return () => {
+      clearTimeout(timeoutId);
+      clearTimeout(delayTimeout);
+    };
   }, []);
 
   const services = [
     {
       id: 1,
-      title: "Web Design",
-      subtitle: "Creative UI/UX Solutions",
+      title: "Backend Architecture",
+      subtitle: "Scalable APIs & Services",
       icon: webdesign,
-      gradient: "from-blue-500 via-purple-500 to-pink-500",
       description:
-        "Creating stunning, responsive websites with modern design principles and user-centric interfaces.",
+        "Designing REST and GraphQL systems with production-grade performance, caching, queueing, and clean domain boundaries.",
       features: [
-        "Responsive Design",
-        "Modern UI/UX",
-        "Cross-browser Compatible",
-        "Mobile First",
+        "REST & GraphQL APIs",
+        "Redis Caching",
+        "RabbitMQ Workflows",
+        "Query Optimization",
       ],
     },
     {
       id: 2,
-      title: "Machine Learning",
-      subtitle: "AI & Python Development",
+      title: "AI Integrations",
+      subtitle: "LLM & Media Pipelines",
       icon: webdesign,
-      gradient: "from-green-400 via-blue-500 to-purple-600",
       description:
-        "Building intelligent solutions using Python, TensorFlow, and advanced ML algorithms.",
+        "Building Python and AI-powered features including image processing, vendor search, analytics automation, and streaming workflows.",
       features: [
-        "Data Analysis",
-        "Predictive Models",
-        "Neural Networks",
-        "Algorithm Optimization",
+        "Gemini Integrations",
+        "ChatGPT-4o Workflows",
+        "Image Processing APIs",
+        "Analytics Automation",
       ],
     },
     {
       id: 3,
-      title: "Web Development",
-      subtitle: "Full-Stack Solutions",
+      title: "Cloud Delivery",
+      subtitle: "Reliable Production Systems",
       icon: webdesign,
-      gradient: "from-orange-400 via-red-500 to-pink-500",
       description:
-        "Developing scalable web applications with modern frameworks and robust backend systems.",
+        "Shipping secure, cloud-connected products with AWS services, authentication, payments, storage pipelines, and real-time communication.",
       features: [
-        "Full-Stack Development",
-        "API Integration",
-        "Database Design",
-        "Performance Optimization",
+        "AWS S3 Pipelines",
+        "Stripe Integrations",
+        "OAuth & KYC Flows",
+        "WebSocket Systems",
       ],
     },
   ];
@@ -85,226 +76,89 @@ function ServicesPage() {
   return (
     <>
       <style jsx>{`
-        .services-bg {
-          background: linear-gradient(
-            135deg,
-            #0a0a0a 0%,
-            #1a1a2e 50%,
-            #16213e 100%
-          );
-          position: relative;
-          overflow: hidden;
-          min-height: 100vh;
-        }
-
-        .services-bg::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: radial-gradient(
-              circle at 20% 80%,
-              rgba(255, 165, 0, 0.1) 0%,
-              transparent 50%
-            ),
-            radial-gradient(
-              circle at 80% 20%,
-              rgba(138, 43, 226, 0.1) 0%,
-              transparent 50%
-            );
-        }
-
-        .floating-cursor {
-          position: fixed;
-          width: 20px;
-          height: 20px;
-          background: radial-gradient(circle, #ffa500, #ff6347);
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 9999;
-          opacity: 0.8;
-          transition: all 0.1s ease;
-        }
-
         .typing-animation {
           border-right: 3px solid #ffa500;
           animation: blink 1s infinite;
         }
 
         @keyframes blink {
-          0%,
-          50% {
-            border-color: transparent;
-          }
-          51%,
-          100% {
-            border-color: #ffa500;
-          }
-        }
-
-        .glow-text {
-          background: linear-gradient(135deg, #ffffff 0%, #ffa500 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0 4px 8px rgba(255, 165, 0, 0.3));
-        }
-
-        .service-card {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 25px;
-          padding: 40px;
-          transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-          position: relative;
-          overflow: hidden;
-          cursor: pointer;
-          height: 500px;
-        }
-
-        .service-card:hover {
-          transform: translateY(-20px);
-          border-color: rgba(255, 165, 0, 0.5);
-          box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
-            0 0 50px rgba(255, 165, 0, 0.1);
-        }
-
-        .service-card.active {
-          transform: translateY(-25px) scale(1.05);
-          border-color: rgba(255, 165, 0, 0.8);
-          box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5),
-            0 0 100px rgba(255, 165, 0, 0.3);
-        }
-
-        .service-icon {
-          background: linear-gradient(135deg, #ffa500, #ff6347);
-          border-radius: 20px;
-          padding: 20px;
-          display: inline-block;
-          margin-bottom: 20px;
-          transition: all 0.3s ease;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .feature-item {
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 10px;
-          padding: 8px 16px;
-          transition: all 0.3s ease;
-          font-size: 0.85rem;
-        }
-
-        .feature-item:hover {
-          background: rgba(255, 165, 0, 0.1);
-          border-color: rgba(255, 165, 0, 0.3);
-        }
-
-        .intro-text {
-          background: rgba(0, 0, 0, 0.3);
-          backdrop-filter: blur(15px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 20px;
-          padding: 30px;
-          max-width: 800px;
-          margin: 0 auto 60px;
+          0%, 50% { border-color: transparent; }
+          51%, 100% { border-color: #ffa500; }
         }
       `}</style>
+      <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#16213e]">
+        <div className="relative z-10 pt-24 px-6 lg:px-16 py-16 max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h1 className="text-5xl lg:text-7xl font-black mb-6 bg-gradient-to-r from-white to-orange-500 bg-clip-text text-transparent drop-shadow-[0_4px_8px_rgba(255,165,0,0.3)] typing-animation">
+              {typedText}
+            </h1>
 
-      <div className="services-bg">
-        {/* Custom cursor */}
-        <div
-          className="floating-cursor"
-          style={{
-            left: mousePosition.x - 10,
-            top: mousePosition.y - 10,
-          }}
-        />
+            <div className="w-20 h-1 bg-gradient-to-r from-orange-400 to-red-500 rounded mx-auto mb-8"></div>
 
-        <div className="relative z-10 pt-24 px-6 lg:px-16 py-16">
-          <div className="max-w-7xl mx-auto">
-            {/* Header Section */}
-            <div className="text-center mb-16">
-              <h1 className="glow-text text-5xl lg:text-7xl font-black mb-6 typing-animation">
-                {typedText}
-              </h1>
-              <div className="w-20 h-1 bg-gradient-to-r from-orange-400 to-red-500 rounded mx-auto mb-8"></div>
-
-              <div className="intro-text">
-                <p className="text-gray-300 text-lg leading-relaxed">
-                  💡 I specialize in creating modern, user-friendly websites
-                  with clean design, developing scalable web applications, and
-                  building intelligent machine learning solutions using Python
-                  to deliver innovative and efficient digital experiences.
-                </p>
-              </div>
+            <div className="bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-8 max-w-2xl mx-auto">
+              <p className="text-gray-300 text-lg leading-relaxed">
+                I specialize in backend engineering for production products, with
+                hands-on experience in distributed APIs, event-driven systems, AI
+                integrations, and cloud-based delivery for FinTech, Healthcare,
+                and commerce platforms.
+              </p>
             </div>
+          </div>
 
-            {/* Services Grid */}
-            <div className="grid lg:grid-cols-3 gap-8">
-              {services.map((service) => (
-                <div
-                  key={service.id}
-                  className={`service-card ${activeCard === service.id ? "active" : ""
-                    }`}
-                  onMouseEnter={() => setActiveCard(service.id)}
-                  onMouseLeave={() => setActiveCard(null)}
-                >
-                  {/* Service Icon */}
-                  <div className="service-icon">
-                    <Image
-                      src={service.icon}
-                      alt={service.title}
-                      width={60}
-                      height={60}
-                    />
-                  </div>
-
-                  {/* Service Title */}
-                  <h3 className="text-white text-2xl font-bold mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-orange-400 text-lg font-medium mb-4">
-                    {service.subtitle}
-                  </p>
-
-                  {/* Divider */}
-                  <div className="w-12 h-0.5 bg-gradient-to-r from-orange-400 to-red-500 mb-6"></div>
-
-                  {/* Description */}
-                  <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="grid grid-cols-2 gap-2">
-                    {service.features.map((feature, featureIndex) => (
-                      <div
-                        key={featureIndex}
-                        className="feature-item text-gray-400 text-center"
-                      >
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
+          <div className="grid lg:grid-cols-3 gap-8">
+            {services.map((service) => (
+              <div
+                key={service.id}
+                onMouseEnter={() => setActiveCard(service.id)}
+                onMouseLeave={() => setActiveCard(null)}
+                className={`
+                  p-9 rounded-3xl cursor-pointer relative overflow-hidden
+                  bg-black/40 backdrop-blur-2xl border border-white/10
+                  transition-all duration-700 ease-[cubic-bezier(0.175,0.885,0.32,1.275)]
+                  hover:-translate-y-5 hover:border-orange-400/50 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4),0_0_50px_rgba(255,165,0,0.1)]
+                  flex flex-col
+                  ${
+                    activeCard === service.id
+                      ? "scale-[1.03] -translate-y-4 border-orange-400/80 shadow-[0_40px_80px_rgba(0,0,0,0.5),0_0_100px_rgba(255,165,0,0.3)]"
+                      : ""
+                  }
+                `}
+              >
+                <div className="inline-block p-5 rounded-2xl mb-5 bg-gradient-to-br from-orange-400 to-red-400">
+                  <Image src={service.icon} alt={service.title} width={60} height={60} />
                 </div>
-              ))}
-            </div>
 
-            {/* Call to Action */}
-            <div className="text-center mt-16">
-              <div className="inline-block bg-gradient-to-r from-orange-400 to-red-500 rounded-full p-1">
-                <Link
-                  href="/#contact"
-                  className="bg-black text-white font-bold text-lg px-16 py-4 rounded-full transition-all duration-300 inline-flex items-center justify-center"
-                >
-                  Let's Work Together
-                </Link>
+                <h3 className="text-white text-2xl font-bold">{service.title}</h3>
+                <p className="text-orange-400 mt-1 mb-4 font-medium">{service.subtitle}</p>
+
+                <div className="w-12 h-0.5 bg-gradient-to-r from-orange-400 to-red-500 mb-6"></div>
+
+                <p className="text-gray-300 text-sm leading-7 mb-7 flex-1">
+                  {service.description}
+                </p>
+
+                <div className="flex flex-wrap gap-3 pt-5 border-t border-white/8">
+                  {service.features.map((feature, index) => (
+                    <div
+                      key={index}
+                      className="text-gray-300 text-sm px-4 py-2.5 bg-white/5 border border-white/10 rounded-full hover:bg-orange-400/10 hover:border-orange-400/30 transition"
+                    >
+                      {feature}
+                    </div>
+                  ))}
+                </div>
               </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-16">
+            <div className="inline-block p-1 rounded-full bg-gradient-to-r from-orange-400 to-red-500">
+              <Link
+                href="/#contact"
+                className="bg-black text-white font-bold text-lg px-16 py-4 rounded-full inline-flex justify-center items-center"
+              >
+                Let&apos;s Work Together
+              </Link>
             </div>
           </div>
         </div>

@@ -53,13 +53,12 @@ function AnimatedCounter({ target, label, icon: Icon, delay = 0 }: AnimatedCount
     <>
       <style jsx>{`
         .stat-card {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           padding: 30px;
           text-align: center;
-          transition: all 0.3s ease;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
           position: relative;
           overflow: hidden;
         }
@@ -108,7 +107,8 @@ function AnimatedCounter({ target, label, icon: Icon, delay = 0 }: AnimatedCount
           font-weight: 900;
           color: #ffa500;
           margin-bottom: 10px;
-          text-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+          min-width: 2ch;
+          display: inline-block;
         }
 
         .stat-label {

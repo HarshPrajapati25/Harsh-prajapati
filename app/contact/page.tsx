@@ -4,14 +4,12 @@ import {
   FaMapMarkerAlt,
   FaPhone,
   FaEnvelope,
-  FaGlobe,
   FaPaperPlane,
   FaCheckCircle,
-  FaUser,
+  FaGithub,
 } from "react-icons/fa";
 
 function ContactPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [typedText, setTypedText] = useState("");
   const [formData, setFormData] = useState({
     name: "",
@@ -24,31 +22,28 @@ function ContactPage() {
   const [activeField, setActiveField] = useState("");
   const fullText = "Contact Me";
 
-  useEffect(() => {
-    const handleMouseMove = (e: any) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
 
   useEffect(() => {
     let i = 0;
+    let timeoutId: NodeJS.Timeout;
     const typeWriter = () => {
       if (i < fullText.length) {
         setTypedText(fullText.slice(0, i + 1));
         i++;
-        setTimeout(typeWriter, 150);
+        timeoutId = setTimeout(typeWriter, 150);
       }
     };
-    typeWriter();
+    const delayTimeout = setTimeout(typeWriter, 300);
+    return () => {
+      clearTimeout(timeoutId);
+      clearTimeout(delayTimeout);
+    };
   }, []);
 
   const contacts = [
     {
       title: "Address",
-      detail: "D-102, Shajand Sky,\nGandhinagar, Gujarat, India",
+      detail: "Ahmedabad, India\nOpen to backend and platform roles",
       icon: FaMapMarkerAlt,
       color: "from-blue-500 to-purple-600",
       hoverColor: "rgba(59, 130, 246, 0.2)",
@@ -68,9 +63,9 @@ function ContactPage() {
       hoverColor: "rgba(249, 115, 22, 0.2)",
     },
     {
-      title: "Website",
-      detail: "yoursite.com",
-      icon: FaGlobe,
+      title: "GitHub",
+      detail: "github.com/HarshPrajapati25",
+      icon: FaGithub,
       color: "from-purple-500 to-pink-600",
       hoverColor: "rgba(168, 85, 247, 0.2)",
     },
@@ -150,18 +145,6 @@ function ContactPage() {
             );
         }
 
-        .floating-cursor {
-          position: fixed;
-          width: 20px;
-          height: 20px;
-          background: radial-gradient(circle, #ffa500, #ff6347);
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 9999;
-          opacity: 0.8;
-          transition: all 0.1s ease;
-        }
-
         .typing-animation {
           border-right: 3px solid #ffa500;
           animation: blink 1s infinite;
@@ -187,8 +170,7 @@ function ContactPage() {
         }
 
         .intro-text {
-          background: rgba(0, 0, 0, 0.3);
-          backdrop-filter: blur(15px);
+          background: rgba(0, 0, 0, 0.4);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           padding: 30px;
@@ -205,13 +187,12 @@ function ContactPage() {
         }
 
         .contact-card {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 25px;
           padding: 40px 30px;
           text-align: center;
-          transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
           position: relative;
           overflow: hidden;
           cursor: pointer;
@@ -307,63 +288,12 @@ function ContactPage() {
         }
 
         .form-section {
-          display: grid;
-          grid-template-columns: 1fr 1.2fr;
-          gap: 60px;
-          align-items: start;
-        }
-
-        .profile-container {
-          position: relative;
-        }
-
-        .profile-card {
-          background: linear-gradient(
-            135deg,
-            #ffa500 0%,
-            #ff6347 50%,
-            #8a2be2 100%
-          );
-          border-radius: 30px;
-          padding: 8px;
-          position: relative;
-          overflow: hidden;
-          box-shadow: 0 25px 50px rgba(255, 165, 0, 0.3),
-            0 0 100px rgba(138, 43, 226, 0.2);
-          transition: all 0.6s ease;
-        }
-
-        .profile-card:hover {
-          transform: scale(1.05) rotateY(10deg);
-        }
-
-        .profile-card::before {
-          content: "";
-          position: absolute;
-          top: -50%;
-          left: -50%;
-          width: 200%;
-          height: 200%;
-          background: linear-gradient(
-            45deg,
-            transparent,
-            rgba(255, 255, 255, 0.1),
-            transparent
-          );
-          transform: rotate(45deg);
-          animation: shimmer 3s linear infinite;
-        }
-
-        .profile-image {
-          background: #000;
-          border-radius: 22px;
-          overflow: hidden;
-          position: relative;
+          max-width: 860px;
+          margin: 0 auto;
         }
 
         .contact-form {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 25px;
           padding: 40px;
@@ -561,11 +491,6 @@ function ContactPage() {
         }
 
         @media (max-width: 1024px) {
-          .form-section {
-            grid-template-columns: 1fr;
-            gap: 40px;
-          }
-
           .contact-grid {
             grid-template-columns: repeat(2, 1fr);
           }
@@ -575,23 +500,10 @@ function ContactPage() {
           .contact-grid {
             grid-template-columns: 1fr;
           }
-
-          .profile-card {
-            max-width: 300px;
-            margin: 0 auto;
-          }
         }
       `}</style>
 
       <div className="contact-bg">
-        {/* Custom cursor */}
-        <div
-          className="floating-cursor"
-          style={{
-            left: mousePosition.x - 10,
-            top: mousePosition.y - 10,
-          }}
-        />
 
         {/* Floating background elements */}
         <div className="floating-elements">
@@ -611,9 +523,9 @@ function ContactPage() {
 
               <div className="intro-text">
                 <p className="text-gray-300 text-lg leading-relaxed">
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia. Let's connect and bring
-                  your ideas to life!
+                  I&apos;m currently building backend systems at WebMob
+                  Technologies. If you&apos;re hiring for backend, platform, or
+                  AI-enabled product work, let&apos;s connect.
                 </p>
               </div>
             </div>
@@ -633,20 +545,6 @@ function ContactPage() {
 
             {/* Contact Form Section */}
             <div className="form-section">
-              {/* Profile Image */}
-              <div className="profile-container">
-                <div className="profile-card">
-                  <div className="profile-image">
-                    <img
-                      src="/images/HP.png"
-                      alt="Harsh Prajapati"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact Form */}
               <div className="contact-form">
                 {isSubmitted && (
                   <div className="success-message">

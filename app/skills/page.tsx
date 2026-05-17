@@ -25,91 +25,87 @@ type Category = {
 };  
 
 function SkillsPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [typedText, setTypedText] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("frontend");
   const fullText = "Skills";
 
   useEffect(() => {
-    const handleMouseMove = (e: any) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
     let i = 0;
+    let timeoutId: NodeJS.Timeout;
     const typeWriter = () => {
       if (i < fullText.length) {
         setTypedText(fullText.slice(0, i + 1));
         i++;
-        setTimeout(typeWriter, 150);
+        timeoutId = setTimeout(typeWriter, 150);
       }
     };
-    typeWriter();
+    const delayTimeout = setTimeout(typeWriter, 300);
+    return () => {
+      clearTimeout(timeoutId);
+      clearTimeout(delayTimeout);
+    };
   }, []);
 
   const skillCategories = {
     frontend: [
       {
-        name: "HTML",
+        name: "JavaScript (ES6+)",
         level: 90,
-        // icon: FaHtml5,
-        description: "Semantic markup and modern HTML5 features",
+        description: "Production-grade application logic and modern language features",
       },
       {
-        name: "CSS",
+        name: "TypeScript",
         level: 85,
-        // icon: FaCss3Alt,
-        description: "Advanced styling, animations, and responsive design",
+        description: "Type-safe backend and frontend development",
       },
       {
-        name: "JavaScript",
+        name: "React.js",
         level: 80,
-        // icon: FaJs,
-        description: "ES6+, DOM manipulation, and modern frameworks",
+        description: "Component-driven UI development with modern React tooling",
       },
       {
-        name: "React",
-        level: 85,
-        // icon: FaReact,
-        description: "Hooks, Context API, and component architecture",
+        name: "HTML/CSS",
+        level: 75,
+        description: "Responsive interfaces and polished front-end implementation",
       },
     ],
     backend: [
       {
         name: "Node.js",
-        level: 75,
-        // icon: FaNodeJs,
-        description: "Server-side JavaScript and API development",
+        level: 92,
+        description: "High-performance APIs, services, and backend architecture",
       },
       {
         name: "Python",
         level: 80,
-        // icon: FaPython,
-        description: "Web development, scripting, and data analysis",
+        description: "Automation, AI workflows, and backend services",
       },
       {
-        name: "Database",
-        level: 70,
-        // icon: FaDatabase,
-        description: "SQL, MongoDB, and database design",
+        name: "PostgreSQL & MongoDB",
+        level: 88,
+        description: "Schema design, indexing, aggregations, and query tuning",
+      },
+      {
+        name: "REST, GraphQL & WebSockets",
+        level: 90,
+        description: "API contracts, real-time delivery, and event-driven systems",
       },
     ],
     tools: [
       {
-        name: "Git/GitHub",
+        name: "Redis & RabbitMQ",
         level: 85,
-        // icon: FaCode,
-        description: "Version control and collaborative development",
+        description: "Caching, pub/sub, async jobs, and event orchestration",
       },
       {
-        name: "Analytics",
+        name: "AWS, Docker & CI/CD",
         level: 75,
-        // icon: FaChartLine,
-        description: "Performance monitoring and data insights",
+        description: "Cloud delivery, containers, deployments, and infrastructure workflows",
+      },
+      {
+        name: "Agentic AI, MCP & Claude Code CLI",
+        level: 80,
+        description: "Modern AI tooling for developer productivity and product features",
       },
     ],
   };
@@ -154,18 +150,6 @@ function SkillsPage() {
             );
         }
 
-        .floating-cursor {
-          position: fixed;
-          width: 20px;
-          height: 20px;
-          background: radial-gradient(circle, #ffa500, #ff6347);
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 9999;
-          opacity: 0.8;
-          transition: all 0.1s ease;
-        }
-
         .typing-animation {
           border-right: 3px solid #ffa500;
           animation: blink 1s infinite;
@@ -199,14 +183,13 @@ function SkillsPage() {
         }
 
         .category-tab {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 50px;
           padding: 15px 30px;
           color: white;
           font-weight: 600;
-          transition: all 0.3s ease;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -233,12 +216,11 @@ function SkillsPage() {
         }
 
         .skill-item {
-          background: rgba(0, 0, 0, 0.4);
-          backdrop-filter: blur(20px);
+          background: rgba(0, 0, 0, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           padding: 30px;
-          transition: all 0.3s ease;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
           position: relative;
           overflow: hidden;
         }
@@ -355,8 +337,7 @@ function SkillsPage() {
         }
 
         .intro-text {
-          background: rgba(0, 0, 0, 0.3);
-          backdrop-filter: blur(15px);
+          background: rgba(0, 0, 0, 0.4);
           border: 1px solid rgba(255, 255, 255, 0.1);
           border-radius: 20px;
           padding: 30px;
@@ -440,15 +421,6 @@ function SkillsPage() {
       `}</style>
 
       <div className="skills-bg">
-        {/* Custom cursor */}
-        <div
-          className="floating-cursor"
-          style={{
-            left: mousePosition.x - 10,
-            top: mousePosition.y - 10,
-          }}
-        />
-
         {/* Floating background elements */}
         <div className="floating-elements">
           <div className="floating-shape"></div>
@@ -467,9 +439,9 @@ function SkillsPage() {
 
               <div className="intro-text">
                 <p className="text-gray-300 text-lg leading-relaxed">
-                  Proficient in front-end and back-end technologies, with strong
-                  expertise in HTML, CSS, JavaScript, Python, and modern web
-                  frameworks.
+                  Backend-focused skill set built around scalable APIs,
+                  databases, messaging systems, cloud infrastructure, and AI
+                  tooling, with solid experience on the React front end.
                 </p>
               </div>
             </div>
@@ -505,21 +477,21 @@ function SkillsPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto">
               <div className="text-center">
                 <div className="text-4xl font-bold text-orange-400 mb-2">
-                  5+
+                  2.5+
                 </div>
                 <div className="text-gray-300">Years Experience</div>
               </div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-orange-400 mb-2">
-                  10+
+                  20+
                 </div>
                 <div className="text-gray-300">Technologies</div>
               </div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-orange-400 mb-2">
-                  50+
+                  3+
                 </div>
-                <div className="text-gray-300">Projects Completed</div>
+                <div className="text-gray-300">Featured Resume Projects</div>
               </div>
             </div>
           </div>
