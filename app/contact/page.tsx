@@ -48,13 +48,13 @@ function ContactPage() {
       color: "from-blue-500 to-purple-600",
       hoverColor: "rgba(59, 130, 246, 0.2)",
     },
-    {
-      title: "Phone",
-      detail: "+91 9157783225",
-      icon: FaPhone,
-      color: "from-green-500 to-teal-600",
-      hoverColor: "rgba(34, 197, 94, 0.2)",
-    },
+    // {
+    //   title: "Phone",
+    //   detail: "+91 9157783225",
+    //   icon: FaPhone,
+    //   color: "from-green-500 to-teal-600",
+    //   hoverColor: "rgba(34, 197, 94, 0.2)",
+    // },
     {
       title: "Email",
       detail: "harshp2583@gmail.com",

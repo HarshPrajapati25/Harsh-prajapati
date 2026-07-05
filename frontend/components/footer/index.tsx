@@ -304,10 +304,10 @@ function Footer() {
                   <FaMapMarkerAlt className="marker" />
                   <span>Ahmedabad, India</span>
                 </div>
-                <div className="footer-item">
+                {/* <div className="footer-item">
                   <FaPhoneAlt className="marker" />
                   <span>+91 9157783225</span>
-                </div>
+                </div> */}
                 <div className="footer-item">
                   <FaEnvelope className="marker" />
                   <span>harshp2583@gmail.com</span>
